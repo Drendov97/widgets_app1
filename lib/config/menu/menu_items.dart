@@ -48,4 +48,11 @@ const appMenuItems = <MenuItems>[
     link: '/animated',
     icon: Icons.person_2_outlined
   ),
+
+  MenuItems(
+    title: 'UI Controls',
+    subTitle: 'Serie de controles de flutter',
+    link: '/ui_controls',
+    icon: Icons.car_crash_outlined
+  ),
 ];
