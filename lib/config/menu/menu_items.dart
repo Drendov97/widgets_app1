@@ -55,4 +55,11 @@ const appMenuItems = <MenuItems>[
     link: '/ui_controls',
     icon: Icons.car_crash_outlined
   ),
+
+  MenuItems(
+    title: 'App Introduction',
+    subTitle: 'Tutorial introductorio',
+    link: '/tutorial',
+    icon: Icons.accessible_forward
+  ),
 ];
