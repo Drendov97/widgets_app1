@@ -18,12 +18,36 @@ final slides = <SlideInfo>[
   SlideInfo('Disfruta la comida', 'Magna sunt et magna pariatur ad nisi est.', 'assets/images/3.png'),
 ];
 
-class AppTutorialScreen extends StatelessWidget {
+class AppTutorialScreen extends StatefulWidget {
+
+   final PageController pageViewcontroller = PageController();
+   bool endReach = false;
+   
+
+   @override
+   void initState() {
+     
+
+     pageViewcontroller.addListener((){
+
+     });
+     final page = pageViewcontroller.page ?? 0;
+     
+     
+   }
+
+
 
   static const name = 'tutorial_screen';
 
-  const AppTutorialScreen({super.key});
+   AppTutorialScreen({super.key});
 
+  @override
+  State<AppTutorialScreen> createState() => _AppTutorialScreenState();
+}
+
+class _AppTutorialScreenState extends State<AppTutorialScreen> {
+  
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -31,6 +55,7 @@ class AppTutorialScreen extends StatelessWidget {
       body: Stack(
         children: [
           PageView(
+            
             physics: const BouncingScrollPhysics(),
             children: slides.map(
               (slideData) => _Slide(
@@ -47,7 +72,16 @@ class AppTutorialScreen extends StatelessWidget {
             child: TextButton(
               onPressed: ()=> context.pop(),
                child: Text('Salir'))
-            )
+            ),
+
+//endReached ? // Si se ha llegado al final muestra el boton (comenzar)
+            Positioned(
+              bottom: 30,
+              right: 30,
+              child: FilledButton(
+                onPressed: () => context.pop(),
+                 child: const Text('Comenzar'))
+              ),//: const SizedBox(),
         ],
       )
     );

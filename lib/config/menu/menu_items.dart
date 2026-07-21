@@ -62,4 +62,18 @@ const appMenuItems = <MenuItems>[
     link: '/tutorial',
     icon: Icons.accessible_forward
   ),
+
+  MenuItems(
+    title: 'Infinity Scroll Demo',
+    subTitle: 'Infinity Scroll Page',
+    link: '/infinite',
+    icon: Icons.find_in_page
+  ),
+
+  MenuItems(
+    title: 'Counter Screen',
+    subTitle: 'Page with a counter',
+    link: '/counter',
+    icon: Icons.add
+  ),
 ];
