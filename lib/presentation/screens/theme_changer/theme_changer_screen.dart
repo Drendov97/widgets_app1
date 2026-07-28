@@ -10,7 +10,7 @@ class ThemeChangerScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, ref) {
 
-    final isDarkMode = ref.watch(isDarkModeProvider); 
+    final isDarkMode = ref.watch(themeNotifierProvider).isDarkmode; 
 
     return Scaffold(
       appBar: AppBar(
@@ -20,8 +20,11 @@ class ThemeChangerScreen extends ConsumerWidget {
             
              icon: Icon(isDarkMode ? Icons.dark_mode_outlined : Icons.light_mode_outlined),
              onPressed: (){
+              /*
               ref.read(isDarkModeProvider.notifier)
               .update((state) => !state);
+              */
+              ref.read(themeNotifierProvider.notifier).toggleDarkmode();
             },
              )
         ],
