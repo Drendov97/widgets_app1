@@ -22,8 +22,8 @@ class ThemeNotifier extends StateNotifier <AppTheme>{
     void toggleDarkmode(){
       state = state.copyWith(isDarkmode: !state.isDarkmode );
     }
-    void changeColorIndex(){
-
+    void changeColorIndex(int colorIndex){
+      state = state.copyWith(selectedColor: colorIndex);
     }
 
 }
